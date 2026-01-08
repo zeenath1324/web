@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-bg">
+
+<header class="top-bar">Placement LMS – Student Search</header>
+
+<div class="glass search-card">
+  <h2>Search Student</h2>
+  <input type="text" id="searchInput" placeholder="Enter Name or Reg No" onkeyup="searchStudent()">
+
+  <div id="results"></div>
+</div>
+
+<script>
+const students = [
+  {
+    name: "Dilli Rani",
+    reg: "CS2023",
+    dept: "CSE",
+    year: "3rd Year"
+  },
+  {
+    name: "Arun Kumar",
+    reg: "IT2022",
+    dept: "IT",
+    year: "4th Year"
+  }
+];
+
+function searchStudent() {
+  const input = document.getElementById("searchInput").value.toLowerCase();
+  const resultsDiv = document.getElementById("results");
+  resultsDiv.innerHTML = "";
+
+  if (input === "") return;
+
+  const filtered = students.filter(s =>
+    s.name.toLowerCase().includes(input) ||
+    s.reg.toLowerCase().includes(input)
+  );
+
+  filtered.forEach(student => {
+    const card = document.createElement("div");
+    card.className = "result-card";
+    card.innerHTML = `
+      <h4>${student.name}</h4>
+      <p>${student.reg} | ${student.dept} | ${student.year}</p>
+    `;
+    card.onclick = () => {
+      window.location.href = "student.html";
+    };
+    resultsDiv.appendChild(card);
+  });
+}
+</script>
+
+</body>
+</html>
